@@ -4,7 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY tsconfig.json ./
 COPY src ./src
-RUN npx tsc -p tsconfig.json --rootDir . --outDir dist src/*.ts --esModuleInterop --skipLibCheck --target ES2022 --module commonjs
+RUN npx tsc -p tsconfig.json
 
 FROM node:20.18.1-alpine
 WORKDIR /app
