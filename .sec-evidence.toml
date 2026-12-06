@@ -1,0 +1,8 @@
+language = "typescript"
+setup = "npm ci --no-audit --no-fund"
+security_dir = "tests/security"
+characterization_dir = "tests/characterization"
+target_style = "files"
+security_cmd = "npx jest --ci {targets}"
+characterization_cmd = "npx jest --ci tests/characterization"
+full_test_cmd = "npx jest --ci"

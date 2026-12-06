@@ -1,0 +1,16 @@
+{
+  "repo_notes": [
+    {
+      "content": "Fictional demo service (synthetic data, WMI ZZZ VINs). ota-campaign-api manages over-the-air software campaigns: create campaigns per ECU, enroll VINs, and serve OTA agent / ECU flash logs from var/logs/<VIN>/. Write endpoints require an HS256 bearer token with scope campaigns:write (src/auth.ts, jsonwebtoken). Owned by Vehicle Software Delivery (#vehicle-software-delivery). TypeScript, Node 20, Express 5, Jest. Fleet inventory and the remediation process live in the Taher13/security-remediation control repo."
+    }
+  ],
+  "pages": [
+    {
+      "title": "What this service does and who calls it",
+      "purpose": "Explain the campaign lifecycle, VIN enrollment, token and scope requirements, every endpoint, where logs live, and which clients call it (release engineering tooling, vehicle OTA agents, service-portal-bff), so a reviewer unfamiliar with the repo can judge a change.",
+      "page_notes": [
+        {"content": "Callers (fictional): release engineering CI creates campaigns with a service token; service-portal-bff shows a vehicle's campaigns to dealers; field engineers download OTA agent logs."}
+      ]
+    }
+  ]
+}
