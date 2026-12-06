@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.18.1"
+          cache: npm
+      - run: make lint
+      - run: make test
+      - run: make build
+      - run: docker build -t ota-campaign-api:ci .
+
+  sec-evidence:
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'security-fix')
+    uses: Taher13/security-remediation/.github/workflows/sec-evidence.yml@main
+    with:
+      language: typescript
+    permissions:
+      contents: read
+      pull-requests: write
